@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blooming The Nail Lounge — Kensington Square, Hougang</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Nunito:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --forest:  #2C4A3E;
+  --forest-l:#3D6355;
+  --sage:    #7A9E8E;
+  --mint:    #C8DDD6;
+  --cream:   #FAF7F2;
+  --warm:    #F5F0E8;
+  --ink:     #1A2E26;
+  --muted:   #5A7268;
+  --blush:   #E8C4B8;
+  --gold:    #C4A052;
+  --white:   #FFFFFF;
+  --line:    rgba(44,74,62,0.12);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.1rem 6%;
+  background: rgba(250,247,242,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-logo {
+  font-family: 'Italiana', serif;
+  font-size: 1.3rem; color: var(--forest); text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; align-items: center; }
+.nav-links a {
+  font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--forest); }
+.nav-cta {
+  padding: 0.5rem 1.4rem; background: var(--forest);
+  color: white !important; border-radius: 100px; font-weight: 600 !important;
+}
+.nav-cta:hover { background: var(--forest-l) !important; }
+
+/* HERO — full bleed botanical */
+.hero {
+  min-height: 100vh; padding-top: 68px;
+  display: grid; grid-template-columns: 1fr 1fr;
+  position: relative;
+}
+
+.hero-left {
+  background: var(--forest);
+  padding: 8% 7% 8% 10%;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+}
+/* Botanical texture */
+.hero-left::before {
+  content: '🌿';
+  position: absolute; font-size: 30rem;
+  bottom: -8rem; right: -8rem;
+  opacity: 0.04; line-height: 1; pointer-events: none;
+  transform: rotate(-20deg);
+}
+.hero-left::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent, transparent 60px,
+    rgba(255,255,255,0.012) 60px, rgba(255,255,255,0.012) 61px
+  );
+}
+
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.4rem 1rem; border-radius: 100px;
+  margin-bottom: 2rem; width: fit-content;
+  opacity: 0; animation: up 0.7s 0.1s ease forwards; position: relative; z-index: 1;
+}
+.hero-pill::before { content: '✿'; font-size: 0.7rem; }
+
+.hero-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  color: white; line-height: 1.05; margin-bottom: 1.8rem;
+  opacity: 0; animation: up 0.8s 0.2s ease forwards; position: relative; z-index: 1;
+}
+.hero-title em { font-style: italic; color: var(--mint); }
+
+.hero-desc {
+  font-size: 0.95rem; font-weight: 300; color: rgba(255,255,255,0.65);
+  line-height: 1.9; max-width: 380px; margin-bottom: 2.5rem;
+  opacity: 0; animation: up 0.7s 0.35s ease forwards; position: relative; z-index: 1;
+}
+
+.hero-btns {
+  display: flex; gap: 1rem; align-items: center; margin-bottom: 3.5rem;
+  opacity: 0; animation: up 0.7s 0.5s ease forwards; position: relative; z-index: 1;
+}
+.btn-mint {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2rem; background: var(--mint); color: var(--forest);
+  font-size: 0.85rem; font-weight: 700; text-decoration: none; border-radius: 100px;
+  transition: all 0.2s;
+}
+.btn-mint:hover { background: white; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+.btn-ghost-g {
+  font-size: 0.82rem; color: rgba(255,255,255,0.6); text-decoration: none;
+  display: flex; align-items: center; gap: 0.4rem; transition: color 0.2s;
+}
+.btn-ghost-g:hover { color: white; }
+.btn-ghost-g::after { content: '→'; }
+
+.hero-score {
+  display: flex; gap: 2rem; padding-top: 2.5rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  opacity: 0; animation: up 0.7s 0.65s ease forwards; position: relative; z-index: 1;
+}
+.score-item { display: flex; flex-direction: column; gap: 0.25rem; }
+.score-n {
+  font-family: 'Italiana', serif; font-size: 2.2rem; color: var(--mint); line-height: 1;
+}
+.score-l { font-size: 0.72rem; color: rgba(255,255,255,0.4); letter-spacing: 0.04em; }
+
+/* Hero right */
+.hero-right {
+  background: var(--warm);
+  padding: 8% 8% 8% 7%;
+  display: flex; flex-direction: column; justify-content: center; gap: 1.3rem;
+  position: relative; overflow: hidden;
+}
+.hero-right::before {
+  content: 'BLOOMING';
+  position: absolute; bottom: -10px; right: -20px;
+  font-family: 'Italiana', serif; font-size: 8vw;
+  color: rgba(44,74,62,0.05); white-space: nowrap;
+  pointer-events: none; letter-spacing: 0.05em; line-height: 1;
+}
+
+.perfect-badge {
+  background: var(--forest); border-radius: 16px; padding: 1.5rem;
+  display: flex; align-items: center; gap: 1.2rem;
+  opacity: 0; animation: up 0.7s 0.4s ease forwards; position: relative; z-index: 1;
+}
+.badge-stars {
+  font-family: 'Italiana', serif; font-size: 2.8rem; color: var(--mint);
+  line-height: 1; flex-shrink: 0;
+}
+.badge-info { display: flex; flex-direction: column; gap: 0.2rem; }
+.badge-title { font-size: 0.88rem; font-weight: 700; color: white; }
+.badge-sub { font-size: 0.75rem; color: rgba(255,255,255,0.6); font-weight: 300; }
+
+.rev-card {
+  background: var(--white); border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.4rem; opacity: 0; animation: up 0.7s ease forwards; position: relative; z-index: 1;
+}
+.rev-card:nth-child(3) { animation-delay: 0.55s; }
+.rev-card:nth-child(4) { animation-delay: 0.7s; }
+.rc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; }
+.rc-stars { color: #4CAF50; font-size: 0.78rem; }
+.rc-label {
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--forest); background: var(--mint); padding: 0.2rem 0.6rem; border-radius: 100px;
+}
+.rc-text { font-size: 0.86rem; font-style: italic; color: var(--muted); line-height: 1.7; margin-bottom: 0.5rem; font-weight: 300; }
+.rc-name { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+
+@keyframes up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* SERVICES */
+.services { padding: 6rem 10%; background: var(--white); }
+.sec-label {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--sage); margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.sec-label::before { content: '✿'; color: var(--forest); }
+.sec-title {
+  font-family: 'Italiana', serif;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  color: var(--forest); margin-bottom: 3.5rem; line-height: 1.15;
+}
+.sec-title em { font-style: italic; color: var(--sage); }
+
+.svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.svc-card {
+  background: var(--cream); border-radius: 20px; padding: 2rem;
+  border: 1px solid var(--line); transition: all 0.25s; cursor: default;
+  position: relative; overflow: hidden;
+}
+.svc-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--forest), var(--sage));
+  transform: scaleX(0); transform-origin: left; transition: transform 0.3s;
+}
+.svc-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,74,62,0.1); background: white; }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-flower { font-size: 2rem; margin-bottom: 1rem; display: block; }
+.svc-name {
+  font-family: 'Italiana', serif; font-size: 1.3rem;
+  color: var(--forest); margin-bottom: 0.5rem;
+}
+.svc-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+/* HIGHLIGHT BAR */
+.highlight {
+  background: var(--forest); padding: 2rem 10%;
+  display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+}
+.hl-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  color: rgba(255,255,255,0.8); font-size: 0.88rem; font-weight: 400;
+}
+.hl-item::before { content: '✿'; color: var(--mint); font-size: 0.75rem; }
+
+/* ABOUT */
+.about {
+  padding: 5.5rem 10%; background: var(--warm);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+}
+.about-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.av-box { border-radius: 16px; padding: 1.8rem; }
+.av-box:nth-child(1) { background: var(--forest); grid-column: span 2; }
+.av-box:nth-child(2) { background: var(--mint); }
+.av-box:nth-child(3) { background: var(--blush); }
+.av-n {
+  font-family: 'Italiana', serif; font-size: 3rem; line-height: 1; margin-bottom: 0.3rem;
+  color: var(--mint);
+}
+.av-box:nth-child(1) .av-n { font-size: 4rem; color: white; }
+.av-box:nth-child(2) .av-n { color: var(--forest); font-size: 2.4rem; }
+.av-box:nth-child(3) .av-n { color: var(--forest); font-size: 2.4rem; }
+.av-l { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+.av-box:nth-child(2) .av-l { color: var(--forest-l); }
+.av-box:nth-child(3) .av-l { color: var(--forest-l); }
+
+.about-content .sec-title { margin-bottom: 1.5rem; }
+.about-text { font-size: 0.95rem; color: var(--muted); line-height: 1.9; font-weight: 300; margin-bottom: 1rem; }
+.bloom-list { list-style: none; margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.7rem; }
+.bloom-list li {
+  font-size: 0.9rem; color: var(--muted);
+  display: flex; align-items: flex-start; gap: 0.7rem;
+}
+.bloom-list li::before { content: '✿'; color: var(--sage); font-size: 0.7rem; margin-top: 3px; flex-shrink: 0; }
+
+/* REVIEWS */
+.reviews { padding: 5.5rem 10%; background: var(--white); }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.full-rev {
+  background: var(--cream); border-radius: 16px; padding: 1.8rem;
+  border: 1px solid var(--line); transition: all 0.2s;
+}
+.full-rev:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(44,74,62,0.08); }
+.fr-stars { color: #4CAF50; font-size: 0.85rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+.fr-text { font-size: 0.88rem; font-style: italic; color: var(--muted); line-height: 1.8; margin-bottom: 1.2rem; font-weight: 300; }
+.fr-name { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--forest); }
+
+/* INFO */
+.info { padding: 5rem 10%; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+.info-title {
+  font-family: 'Italiana', serif; font-size: 1.5rem;
+  color: var(--forest); padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--mint); margin-bottom: 1.5rem;
+}
+.hours-list { list-style: none; display: flex; flex-direction: column; }
+.hours-list li {
+  display: flex; justify-content: space-between; font-size: 0.88rem;
+  padding: 0.65rem 0; border-bottom: 1px solid var(--warm); color: var(--muted);
+}
+.hours-list li span:first-child { color: var(--ink); font-weight: 500; }
+.hours-note {
+  margin-top: 1rem; padding: 0.8rem 1rem;
+  background: var(--mint); border-radius: 10px;
+  font-size: 0.82rem; color: var(--forest); font-weight: 600;
+}
+.addr-box {
+  background: var(--warm); border-radius: 14px; padding: 1.4rem;
+  margin-bottom: 1.2rem; font-size: 0.88rem; color: var(--muted); line-height: 1.8;
+}
+.addr-box strong {
+  display: block; font-family: 'Italiana', serif; font-size: 1.1rem;
+  color: var(--forest); margin-bottom: 0.3rem;
+}
+.cbtns { display: flex; flex-direction: column; gap: 0.75rem; }
+.cbtn {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem 1.4rem;
+  border-radius: 100px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.2s;
+}
+.cbtn-wa { background: #25D366; color: white; }
+.cbtn-wa:hover { background: #1EBD5A; transform: translateY(-1px); }
+.cbtn-ig { background: var(--forest); color: white; }
+.cbtn-ig:hover { background: var(--forest-l); }
+
+/* CTA */
+.cta {
+  padding: 6rem 10%; text-align: center; background: var(--forest);
+  position: relative; overflow: hidden;
+}
+.cta::before {
+  content: '✿';
+  position: absolute; font-size: 25rem; color: rgba(255,255,255,0.03);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none; line-height: 1;
+}
+.cta-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mint); margin-bottom: 1rem; position: relative; z-index: 1; }
+.cta-title { font-family: 'Italiana', serif; font-size: clamp(2.5rem, 4vw, 4rem); color: white; margin-bottom: 1rem; line-height: 1.1; position: relative; z-index: 1; }
+.cta-title em { font-style: italic; color: var(--mint); }
+.cta-sub { font-size: 0.95rem; color: rgba(255,255,255,0.65); margin-bottom: 2.5rem; font-weight: 300; position: relative; z-index: 1; }
+.cta-btns { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+.btn-mint-r {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem; background: var(--mint); color: var(--forest);
+  font-size: 0.85rem; font-weight: 700; text-decoration: none; border-radius: 100px; transition: all 0.2s;
+}
+.btn-mint-r:hover { background: white; transform: translateY(-2px); }
+.btn-out-g {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.9rem 2.2rem; border: 2px solid rgba(200,221,214,0.4);
+  color: var(--mint); font-size: 0.85rem; font-weight: 600;
+  text-decoration: none; border-radius: 100px; transition: all 0.2s;
+}
+.btn-out-g:hover { background: rgba(200,221,214,0.1); border-color: var(--mint); }
+
+/* FOOTER */
+footer {
+  background: var(--ink); padding: 2rem 10%;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; color: rgba(200,221,214,0.25);
+}
+.footer-logo { font-family: 'Italiana', serif; font-size: 1.1rem; color: rgba(200,221,214,0.55); }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-left { padding: 10% 7%; }
+  .hero-left::before { display: none; }
+  .hero-right { padding: 7% 7% 10%; }
+  .hero-right::before { display: none; }
+  .svc-grid { grid-template-columns: 1fr; }
+  .highlight { gap: 1.5rem; padding: 1.5rem 7%; }
+  .about { grid-template-columns: 1fr; gap: 3rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .reviews-head { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .info { grid-template-columns: 1fr; gap: 3rem; }
+  footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Blooming The Nail Lounge</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="https://wa.me/6592951354" target="_blank" class="nav-cta">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-pill">Nail Lounge · Kensington Square, Hougang</div>
+    <h1 class="hero-title">
+      Where nails<br><em>bloom</em><br>beautifully.
+    </h1>
+    <p class="hero-desc">
+      A cosy women-owned nail lounge at Kensington Square with a perfect 5.0 star rating. Precise craftsmanship, endless colour options, and zero hard selling — every single visit.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/6592951354?text=Hi%2C+I'd+like+to+book+a+nail+appointment!" target="_blank" class="btn-mint">💬 &nbsp; WhatsApp to Book</a>
+      <a href="#services" class="btn-ghost-g">See Services</a>
+    </div>
+    <div class="hero-score">
+      <div class="score-item">
+        <span class="score-n">5.0★</span>
+        <span class="score-l">Perfect Google rating</span>
+      </div>
+      <div class="score-item">
+        <span class="score-n">168</span>
+        <span class="score-l">Five-star reviews</span>
+      </div>
+      <div class="score-item">
+        <span class="score-n">Daily</span>
+        <span class="score-l">Open every day</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="perfect-badge">
+      <div class="badge-stars">5.0</div>
+      <div class="badge-info">
+        <span class="badge-title">Perfect Score · 168 Reviews</span>
+        <span class="badge-sub">Women-owned · Kensington Square, Hougang</span>
+      </div>
+    </div>
+    <div class="rev-card">
+      <div class="rc-top">
+        <span class="rc-stars">★★★★★</span>
+        <span class="rc-label">1 Year Regular</span>
+      </div>
+      <p class="rc-text">"I've been a client for a year now and had never thought of trying another place since. I am consistently blown away by the creativity and quality. My nails always last!"</p>
+      <span class="rc-name">— Lynn Tong</span>
+    </div>
+    <div class="rev-card">
+      <div class="rc-top">
+        <span class="rc-stars">★★★★★</span>
+        <span class="rc-label">Passionate Team</span>
+      </div>
+      <p class="rc-text">"A warm and friendly place — the lady boss and technician are so professional. You can clearly tell this is their passion, and it reflects in their high standards of work."</p>
+      <span class="rc-name">— Rachel Yeo</span>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT BAR -->
+<div class="highlight">
+  <div class="hl-item">Women-owned & operated</div>
+  <div class="hl-item">Perfect 5.0★ Google rating</div>
+  <div class="hl-item">Endless colour selection</div>
+  <div class="hl-item">Massage chairs available</div>
+  <div class="hl-item">No hard selling — ever</div>
+  <div class="hl-item">Open 7 days a week</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="sec-label">What we offer</div>
+  <h2 class="sec-title">Every service, <em>crafted with love.</em></h2>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <span class="svc-flower">💅</span>
+      <div class="svc-name">Gel Manicure</div>
+      <p class="svc-desc">Long-lasting gel with meticulous cuticle prep and shaping. Choose from an endless selection of colours.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-flower">✨</span>
+      <div class="svc-name">Nail Art</div>
+      <p class="svc-desc">Cat eye nails, seasonal designs, custom requests — Celeste brings your vision to life with precision.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-flower">🌊</span>
+      <div class="svc-name">Foot Spa & Pedicure</div>
+      <p class="svc-desc">A relaxing foot spa experience with thorough nail care — enjoy the massage chairs while you unwind.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-flower">💆</span>
+      <div class="svc-name">Express Gel Pedicure</div>
+      <p class="svc-desc">All the quality of a full pedicure, done efficiently — ideal when you need a quick, clean result.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-flower">🌸</span>
+      <div class="svc-name">Classic Manicure</div>
+      <p class="svc-desc">Clean shaping, cuticle care, and a beautiful colour finish — timeless and reliable.</p>
+    </div>
+    <div class="svc-card">
+      <span class="svc-flower">🎨</span>
+      <div class="svc-name">Seasonal & Custom Designs</div>
+      <p class="svc-desc">CNY, holiday, or custom nail sets — the team loves creative challenges and delivers every time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="about-visual">
+    <div class="av-box">
+      <div class="av-n">5.0★</div>
+      <div class="av-l">Perfect Google rating across 168 reviews</div>
+    </div>
+    <div class="av-box">
+      <div class="av-n">168</div>
+      <div class="av-l">Glowing reviews from happy customers</div>
+    </div>
+    <div class="av-box">
+      <div class="av-n">7</div>
+      <div class="av-l">Days a week, always open for you</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="sec-label">About Blooming</div>
+    <h2 class="sec-title" style="color:var(--forest)">A nail lounge with<br><em>heart and craft.</em></h2>
+    <p class="about-text">Blooming The Nail Lounge is a women-owned nail studio tucked into Kensington Square, Hougang. The team — including nail artist Celeste — has built a loyal following through genuine passion for their craft, a cosy welcoming space, and results that consistently impress.</p>
+    <ul class="bloom-list">
+      <li>Precise, artistic work — every set done with intention</li>
+      <li>Warm and honest communication before every appointment</li>
+      <li>Relaxing massage chairs for pedicures</li>
+      <li>Huge colour selection — easy to find your perfect shade</li>
+      <li>Friendly regulars who keep coming back year after year</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-head">
+    <div>
+      <div class="sec-label">Customer reviews</div>
+      <h2 class="sec-title" style="margin-bottom:0">What keeps them<br><em>coming back.</em></h2>
+    </div>
+    <div style="text-align:right">
+      <div style="font-family:'Italiana',serif;font-size:2.8rem;color:var(--forest)">5.0 ★</div>
+      <div style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:600">168 Google Reviews · Perfect Score</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="full-rev">
+      <div class="fr-stars">★★★★★</div>
+      <p class="fr-text">It is difficult to find a nail salon that is not hard-selling and has precise craftsmanship. They communicate before doing anything. This is the nail salon I am very satisfied with so far.</p>
+      <span class="fr-name">— Google Reviewer</span>
+    </div>
+    <div class="full-rev">
+      <div class="fr-stars">★★★★★</div>
+      <p class="fr-text">Celeste did donut glazed nails for my mani and I love it! She even gave a cute CNY bag. Coming back for the good service — this place always makes me happy!</p>
+      <span class="fr-name">— Verina Low</span>
+    </div>
+    <div class="full-rev">
+      <div class="fr-stars">★★★★★</div>
+      <p class="fr-text">I've been a client for a year now and had never thought of trying another place. I am consistently blown away by the creativity and quality. My nails always last!</p>
+      <span class="fr-name">— Lynn Tong</span>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="info" id="visit">
+  <div>
+    <h3 class="info-title">Opening Hours</h3>
+    <ul class="hours-list">
+      <li><span>Monday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Tuesday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Wednesday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Thursday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Friday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Saturday</span><span>10:30 am – 7:30 pm</span></li>
+      <li><span>Sunday</span><span>10:30 am – 7:30 pm</span></li>
+    </ul>
+    <div class="hours-note">✿ Open every day — WhatsApp ahead to secure your preferred slot!</div>
+  </div>
+  <div>
+    <h3 class="info-title">Find Us</h3>
+    <div class="addr-box">
+      <strong>Blooming The Nail Lounge</strong>
+      2 Jalan Lokam, #01-34<br>
+      Kensington Square, Singapore 537846<br><br>
+      🚇 Near Kovan MRT · Kensington Square
+    </div>
+    <div class="cbtns">
+      <a href="https://wa.me/6592951354?text=Hi%2C+I'd+like+to+book+a+nail+appointment!" target="_blank" class="cbtn cbtn-wa">💬 &nbsp; WhatsApp to Book</a>
+      <a href="https://instagram.com/blooming_thenaillounge" target="_blank" class="cbtn cbtn-ig">📷 &nbsp; Follow on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-label">✿ Ready to bloom?</div>
+  <h2 class="cta-title">Book your appointment<br>at <em>Blooming</em> today.</h2>
+  <p class="cta-sub">Open daily at Kensington Square — just a WhatsApp away.</p>
+  <div class="cta-btns">
+    <a href="https://wa.me/6592951354?text=Hi%2C+I'd+like+to+book+a+nail+appointment!" target="_blank" class="btn-mint-r">💬 &nbsp; WhatsApp Us</a>
+    <a href="https://maps.google.com/?q=2+Jalan+Lokam+%2301-34+Kensington+Square+Singapore" target="_blank" class="btn-out-g">📍 &nbsp; Get Directions</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">Blooming The Nail Lounge</span>
+  <span>2 Jalan Lokam, #01-34 · Kensington Square · S537846</span>
+  <span>Open Daily 10:30am–7:30pm · 9295 1354</span>
+</footer>
+
+</body>
+</html>
